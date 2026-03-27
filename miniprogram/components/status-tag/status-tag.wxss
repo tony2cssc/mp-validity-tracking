@@ -1,0 +1,24 @@
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.status-tag.expired {
+  background: var(--danger-bg, #FFF1F0);
+  color: var(--danger-color, #FF4D4F);
+}
+
+.status-tag.warning {
+  background: var(--warning-bg, #FFFBE6);
+  color: var(--warning-color, #FAAD14);
+}
+
+.status-tag.normal {
+  background: var(--success-bg, #F0FFF0);
+  color: var(--success-color, #52C41A);
+}

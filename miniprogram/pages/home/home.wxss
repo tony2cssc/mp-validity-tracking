@@ -1,0 +1,156 @@
+/* 首页样式 */
+
+/* 数据看板 */
+.dashboard {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 32rpx;
+}
+
+.stat-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28rpx 16rpx;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.stat-card.expired {
+  background: linear-gradient(135deg, #FFF1F0 0%, #FFCCC7 100%);
+}
+
+.stat-card.warning {
+  background: linear-gradient(135deg, #FFFBE6 0%, #FFE58F 100%);
+}
+
+.stat-card.normal {
+  background: linear-gradient(135deg, #F0FFF0 0%, #B7EB8F 100%);
+}
+
+.stat-number {
+  font-size: 52rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-card.expired .stat-number {
+  color: var(--danger-color);
+}
+
+.stat-card.warning .stat-number {
+  color: var(--warning-color);
+}
+
+.stat-card.normal .stat-number {
+  color: var(--success-color);
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  margin-top: 8rpx;
+}
+
+/* 快捷添加 */
+.quick-add {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #4F6EF7 0%, #7B93FF 100%);
+  border-radius: var(--radius-lg);
+  padding: 32rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 8rpx 32rpx rgba(79, 110, 247, 0.25);
+}
+
+.quick-add:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.add-icon {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 28rpx;
+  flex-shrink: 0;
+}
+
+.add-plus {
+  font-size: 48rpx;
+  color: #FFFFFF;
+  font-weight: 300;
+}
+
+.add-text-area {
+  display: flex;
+  flex-direction: column;
+}
+
+.add-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 8rpx;
+}
+
+.add-subtitle {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Section */
+.section {
+  margin-bottom: 32rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: var(--primary-color);
+}
+
+/* 加载 */
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid var(--border-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}

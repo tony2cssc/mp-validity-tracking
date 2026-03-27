@@ -1,0 +1,49 @@
+<view class="page-container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索物品名称、厂家..."
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+      />
+    </view>
+  </view>
+
+  <!-- Tab 栏 -->
+  <view class="tab-bar">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="*this"
+      class="tab-item {{activeTab === index ? 'active' : ''}}"
+      data-index="{{index}}"
+      bindtap="onTabChange"
+    >
+      <text>{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 列表 -->
+  <view class="list-wrap">
+    <item-card
+      wx:for="{{filteredItems}}"
+      wx:key="_id"
+      item="{{item}}"
+      bind:tap="onItemTap"
+    />
+  </view>
+
+  <!-- 加载 -->
+  <view class="loading-center" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <empty-state
+    wx:if="{{!loading && filteredItems.length === 0}}"
+    text="{{searchKeyword ? '未找到匹配的物品' : '暂无物品数据'}}"
+  />
+</view>

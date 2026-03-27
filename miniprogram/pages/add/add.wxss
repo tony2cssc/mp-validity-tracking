@@ -1,0 +1,168 @@
+/* 添加物品页样式 */
+
+/* 拍照区域 */
+.photo-area {
+  position: relative;
+  width: 100%;
+  height: 360rpx;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 32rpx;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: linear-gradient(135deg, #EEF1FF 0%, #E8EDFF 100%);
+}
+
+.camera-icon {
+  font-size: 72rpx;
+  margin-bottom: 16rpx;
+}
+
+.camera-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 8rpx;
+}
+
+.camera-hint {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.photo-preview {
+  width: 100%;
+  height: 100%;
+}
+
+.photo-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scan-line {
+  width: 80%;
+  height: 4rpx;
+  background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+  animation: scan 1.5s ease-in-out infinite;
+}
+
+@keyframes scan {
+  0%, 100% { transform: translateY(-120rpx); opacity: 0.3; }
+  50% { transform: translateY(120rpx); opacity: 1; }
+}
+
+.scan-text {
+  color: #FFFFFF;
+  font-size: 26rpx;
+  margin-top: 24rpx;
+}
+
+.photo-retake {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 16rpx;
+  text-align: center;
+  color: #FFFFFF;
+  font-size: 24rpx;
+}
+
+/* 表单区域 */
+.form-section {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+}
+
+.form-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 28rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.form-item {
+  margin-bottom: 28rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+.required {
+  color: var(--danger-color);
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  border-radius: var(--radius-md);
+  border: 2rpx solid transparent;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus {
+  border-color: var(--primary-color);
+  background: var(--primary-light);
+}
+
+.form-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  border-radius: var(--radius-md);
+}
+
+.form-picker .placeholder {
+  color: var(--text-caption);
+}
+
+.picker-arrow {
+  font-size: 32rpx;
+  color: var(--text-caption);
+}
+
+/* 提交按钮 */
+.submit-area {
+  padding: 16rpx 0 32rpx;
+}
