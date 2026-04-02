@@ -21,12 +21,18 @@ function getDaysRemaining(expiryDateStr) {
   if (!expiryDateStr) return 0;
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  // 兼容 iOS，将 - 替换为 /
-  const expiry = new Date(expiryDateStr.replace(/-/g, '/'));
+
+  // 增加防御：如果是字符串则处理 iOS 兼容性，否则直接尝试转换
+  const dateInput = typeof expiryDateStr === 'string' ? expiryDateStr.replace(/-/g, '/') : expiryDateStr;
+  const expiry = new Date(dateInput);
+
+  if (isNaN(expiry.getTime())) return 0; // 无效日期保护
+
   expiry.setHours(0, 0, 0, 0);
   const diff = expiry.getTime() - today.getTime();
   return Math.ceil(diff / (1000 * 60 * 60 * 24));
 }
+
 
 /**
  * 根据剩余天数和类别判断物品状态
