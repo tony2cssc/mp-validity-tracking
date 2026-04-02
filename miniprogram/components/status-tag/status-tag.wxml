@@ -1,0 +1,3 @@
+<view class="status-tag {{statusClass}}">
+  <text>{{statusText}}</text>
+</view>

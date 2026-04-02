@@ -1,0 +1,54 @@
+<view class="page-container">
+  <!-- 顶部数据看板 -->
+  <view class="dashboard">
+    <view class="stat-card expired">
+      <text class="stat-number">{{stats.expired}}</text>
+      <text class="stat-label">已过期</text>
+    </view>
+    <view class="stat-card warning">
+      <text class="stat-number">{{stats.warning}}</text>
+      <text class="stat-label">即将过期</text>
+    </view>
+    <view class="stat-card normal">
+      <text class="stat-number">{{stats.normal}}</text>
+      <text class="stat-label">状态正常</text>
+    </view>
+  </view>
+
+  <!-- 快捷添加按钮 -->
+  <view class="quick-add" bindtap="onTapAdd">
+    <view class="add-icon">
+      <text class="add-plus">+</text>
+    </view>
+    <view class="add-text-area">
+      <text class="add-title">拍照添加物品</text>
+      <text class="add-subtitle">智能识别标签，快速录入有效期</text>
+    </view>
+  </view>
+
+  <!-- 紧急待办列表 -->
+  <view class="section" wx:if="{{urgentItems.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">⚠️ 需要关注</text>
+      <text class="section-more" bindtap="onViewAll">查看全部 ›</text>
+    </view>
+    <item-card
+      wx:for="{{urgentItems}}"
+      wx:key="_id"
+      item="{{item}}"
+      bind:tap="onItemTap"
+    />
+  </view>
+
+  <!-- 加载指示 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在加载...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <empty-state
+    wx:if="{{!loading && urgentItems.length === 0 && stats.expired === 0 && stats.warning === 0 && stats.normal === 0}}"
+    text="还没有录入任何物品\n点击上方按钮开始添加"
+  />
+</view>

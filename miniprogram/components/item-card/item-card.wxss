@@ -1,0 +1,120 @@
+.item-card {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card, #fff);
+  border-radius: var(--radius-lg, 24rpx);
+  box-shadow: var(--shadow-card, 0 4rpx 24rpx rgba(0, 0, 0, 0.06));
+  margin-bottom: 24rpx;
+  overflow: hidden;
+  transition: transform 0.15s ease;
+}
+
+.item-card:active {
+  transform: scale(0.985);
+}
+
+/* 左侧状态色条 */
+.status-bar {
+  width: 8rpx;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.item-card.expired .status-bar {
+  background: var(--danger-color, #FF4D4F);
+}
+
+.item-card.warning .status-bar {
+  background: var(--warning-color, #FAAD14);
+}
+
+.item-card.normal .status-bar {
+  background: var(--success-color, #52C41A);
+}
+
+/* 中间内容 */
+.card-body {
+  flex: 1;
+  padding: 28rpx 24rpx;
+  min-width: 0;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.item-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary, #1D2129);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 380rpx;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.meta-item {
+  font-size: 24rpx;
+  color: var(--text-secondary, #86909C);
+}
+
+.meta-divider {
+  margin: 0 10rpx;
+  color: var(--text-caption, #C9CDD4);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+}
+
+.expiry-label {
+  font-size: 22rpx;
+  color: var(--text-caption, #C9CDD4);
+  margin-right: 8rpx;
+}
+
+.expiry-date {
+  font-size: 24rpx;
+  color: var(--text-secondary, #86909C);
+  margin-right: 16rpx;
+}
+
+.days-text {
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 14rpx;
+  border-radius: 12rpx;
+}
+
+.days-text.expired {
+  color: var(--danger-color, #FF4D4F);
+  background: var(--danger-bg, #FFF1F0);
+}
+
+.days-text.warning {
+  color: var(--warning-color, #FAAD14);
+  background: var(--warning-bg, #FFFBE6);
+}
+
+.days-text.normal {
+  color: var(--success-color, #52C41A);
+  background: var(--success-bg, #F0FFF0);
+}
+
+/* 右侧箭头 */
+.arrow {
+  font-size: 36rpx;
+  color: var(--text-caption, #C9CDD4);
+  padding-right: 24rpx;
+  flex-shrink: 0;
+}

@@ -1,0 +1,54 @@
+<view class="page-container" wx:if="{{item}}">
+  <!-- 倒计时卡片 -->
+  <view class="countdown-card {{status}}">
+    <view class="countdown-number">
+      <text wx:if="{{daysRemaining < 0}}">{{0 - daysRemaining}}</text>
+      <text wx:else>{{daysRemaining}}</text>
+    </view>
+    <text class="countdown-unit" wx:if="{{daysRemaining < 0}}">天前已过期</text>
+    <text class="countdown-unit" wx:elif="{{daysRemaining === 0}}">今天到期</text>
+    <text class="countdown-unit" wx:else>天后到期</text>
+    <status-tag days="{{daysRemaining}}" category="{{item.category}}" />
+  </view>
+
+  <!-- 物品信息卡片 -->
+  <view class="info-card">
+    <text class="item-name">{{item.name}}</text>
+
+    <view class="info-row">
+      <text class="info-label">类别</text>
+      <text class="info-value">{{item.category || '其他'}}</text>
+    </view>
+
+    <view class="info-row" wx:if="{{item.manufacturer}}">
+      <text class="info-label">生产厂家</text>
+      <text class="info-value">{{item.manufacturer}}</text>
+    </view>
+
+    <view class="info-row" wx:if="{{item.productionDate}}">
+      <text class="info-label">生产日期</text>
+      <text class="info-value">{{item.productionDate}}</text>
+    </view>
+
+    <view class="info-row" wx:if="{{item.shelfLife}}">
+      <text class="info-label">保质期</text>
+      <text class="info-value">{{item.shelfLife}} 个月</text>
+    </view>
+
+    <view class="info-row">
+      <text class="info-label">有效期至</text>
+      <text class="info-value highlight">{{item.expiryDate}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-area">
+    <button class="btn-edit" bindtap="onEdit">编辑</button>
+    <button class="btn-delete" bindtap="onDelete">删除</button>
+  </view>
+</view>
+
+<!-- 加载 -->
+<view class="loading-full" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>

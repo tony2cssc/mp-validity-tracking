@@ -1,0 +1,27 @@
+<view class="item-card {{status}}" bindtap="onTap">
+  <!-- 左侧状态色条 -->
+  <view class="status-bar"></view>
+
+  <!-- 中间内容 -->
+  <view class="card-body">
+    <view class="card-header">
+      <text class="item-name">{{item.name || '未命名物品'}}</text>
+      <status-tag days="{{daysRemaining}}" category="{{item.category}}" />
+    </view>
+
+    <view class="card-meta">
+      <text class="meta-item" wx:if="{{item.manufacturer}}">{{item.manufacturer}}</text>
+      <text class="meta-divider" wx:if="{{item.manufacturer && item.category}}">·</text>
+      <text class="meta-item">{{item.category || '其他'}}</text>
+    </view>
+
+    <view class="card-footer">
+      <text class="expiry-label">有效期至</text>
+      <text class="expiry-date">{{item.expiryDate}}</text>
+      <text class="days-text {{status}}">{{daysText}}</text>
+    </view>
+  </view>
+
+  <!-- 右侧箭头 -->
+  <view class="arrow">›</view>
+</view>

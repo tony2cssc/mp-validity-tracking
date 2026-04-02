@@ -1,0 +1,101 @@
+<view class="page-container">
+  <!-- 拍照/上传区域 -->
+  <view class="photo-area" bindtap="onChooseImage">
+    <block wx:if="{{imageUrl}}">
+      <image class="photo-preview" src="{{imageUrl}}" mode="aspectFill" />
+      <view class="photo-overlay" wx:if="{{recognizing}}">
+        <view class="scan-line"></view>
+        <text class="scan-text">正在识别...</text>
+      </view>
+      <view class="photo-retake">
+        <text>重新拍照</text>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="photo-placeholder">
+        <text class="camera-icon">📷</text>
+        <text class="camera-text">拍摄物品标签</text>
+        <text class="camera-hint">支持拍照或从相册选择</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-section">
+    <view class="form-title">物品信息</view>
+
+    <!-- 物品名称 -->
+    <view class="form-item">
+      <text class="form-label">物品名称 <text class="required">*</text></text>
+      <input
+        class="form-input"
+        placeholder="请输入物品名称"
+        value="{{name}}"
+        bindinput="onNameInput"
+      />
+    </view>
+
+    <!-- 类别 -->
+    <view class="form-item">
+      <text class="form-label">类别</text>
+      <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="form-picker">
+          <text>{{category}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 生产厂家 -->
+    <view class="form-item">
+      <text class="form-label">生产厂家</text>
+      <input
+        class="form-input"
+        placeholder="请输入生产厂家"
+        value="{{manufacturer}}"
+        bindinput="onManufacturerInput"
+      />
+    </view>
+
+    <!-- 生产日期 -->
+    <view class="form-item">
+      <text class="form-label">生产日期</text>
+      <picker mode="date" value="{{productionDate}}" end="{{today}}" bindchange="onProductionDateChange">
+        <view class="form-picker">
+          <text class="{{productionDate ? '' : 'placeholder'}}">{{productionDate || '请选择生产日期'}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 保质期 -->
+    <view class="form-item">
+      <text class="form-label">保质期（月）</text>
+      <input
+        class="form-input"
+        placeholder="请输入保质期月数"
+        type="number"
+        value="{{shelfLife}}"
+        bindinput="onShelfLifeInput"
+      />
+    </view>
+
+    <!-- 有效期至 -->
+    <view class="form-item">
+      <text class="form-label">有效期至 <text class="required">*</text></text>
+      <picker mode="date" value="{{expiryDate}}" bindchange="onExpiryDateChange">
+        <view class="form-picker">
+          <text class="{{expiryDate ? '' : 'placeholder'}}">{{expiryDate || '请选择有效期'}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-area">
+    <button class="btn-primary" bindtap="onSubmit" disabled="{{loading}}">
+      {{isEdit ? '保存修改' : '添加物品'}}
+    </button>
+  </view>
+</view>

@@ -1,0 +1,55 @@
+<view class="page-container">
+  <!-- 用户头像区 -->
+  <view class="profile-card">
+    <view class="avatar">
+      <text class="avatar-emoji">👤</text>
+    </view>
+    <text class="profile-title">有效期管家</text>
+    <text class="profile-subtitle">管理你的家庭物品有效期</text>
+  </view>
+
+  <!-- 预警天数设置 -->
+  <view class="setting-section">
+    <view class="section-header">
+      <text class="section-title">⏰ 临期预警天数</text>
+      <text class="section-desc">设置各类别物品的临期提醒阈值</text>
+    </view>
+
+    <view class="setting-list">
+      <view
+        class="setting-item"
+        wx:for="{{categories}}"
+        wx:key="*this"
+      >
+        <text class="setting-label">{{item}}</text>
+        <view class="setting-input-wrap">
+          <input
+            class="setting-input"
+            type="number"
+            value="{{warningDays[item]}}"
+            data-category="{{item}}"
+            bindinput="onDaysInput"
+          />
+          <text class="setting-unit">天</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="btn-primary save-btn" bindtap="onSave">保存设置</button>
+  </view>
+
+  <!-- 其他设置 -->
+  <view class="setting-section">
+    <view class="setting-list">
+      <view class="setting-item clickable" bindtap="onClearCache">
+        <text class="setting-label">清除缓存</text>
+        <text class="setting-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>有效期管家 v1.0.0</text>
+  </view>
+</view>
