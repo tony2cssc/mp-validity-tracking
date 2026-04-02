@@ -102,9 +102,66 @@ Page({
         data: { fileID: uploadRes.fileID },
       });
 
-      if (ocrRes.result && ocrRes.result.success && ocrRes.result.items) {
-        const parsed = parseOCRText(ocrRes.result.items);
-        this.applyOCRResult(parsed);
+      if (ocrRes.result && ocrRes.result.success) {
+        const fullText = ocrRes.result.fullText;
+        const items = ocrRes.result.items;
+
+        if (fullText) {
+          wx.showLoading({ title: 'AI 分析中...' });
+          try {
+            const ai = wx.cloud.extend.AI;
+            const model = ai.createModel("deepseek");
+
+            const prompt = `你是一个智能助手，负责从以下OCR提取的文本中提取物品参数。
+请以严格的 JSON 格式输出，不要包含 Markdown 标记包裹(不需要\`\`\`json)，只需输出一个JSON对象：
+{
+  "name": "产品名称（如有）",
+  "manufacturer": "生产厂家（如有）",
+  "productionDate": "生产日期（如有，格式YYYY-MM-DD）",
+  "expiryDate": "有效期/失效日期/EXP（如有，格式YYYY-MM-DD）",
+  "shelfLife": "保质期数字（如果是保质期N个月，直接填N，只输出纯数字）",
+  "category": "必须从[食品, 药品, 保健品, 化妆品, 日用品, 其他]中选择最合适的",
+  "hint": "如果文本中包含类似于'日期见包装'、'详见包装'等的提示语，请输出：'检测到\"日期见包装\"提示，请拍摄包含具体日期的位置'"
+}
+如果某个字段在文本中找不到对应的内容，则请不要输出该字段（或者值为null/空字符串）。
+
+OCR 文本如下：
+${fullText}
+`;
+
+            const res = await model.generateText({
+              model: "deepseek-v3.2",
+              messages: [{ role: "user", content: prompt }]
+            });
+
+            let text = res.choices[0].message.content.trim();
+            if (text.startsWith('```json')) {
+              text = text.replace(/^```json\n/, '').replace(/\n```$/, '');
+            } else if (text.startsWith('```')) {
+              text = text.replace(/^```\n/, '').replace(/\n```$/, '');
+            }
+            
+            const parsed = JSON.parse(text);
+            if (parsed.shelfLife) {
+              parsed.shelfLife = String(parsed.shelfLife);
+            }
+            if (parsed && Object.keys(parsed).length > 0) {
+              this.applyOCRResult(parsed);
+            } else {
+              throw new Error("AI 解析为空");
+            }
+          } catch (err) {
+            console.error("AI 分析失败，降级回正则：", err);
+            const parsedFallback = parseOCRText(items);
+            if (parsedFallback && Object.keys(parsedFallback).length > 0) {
+              this.applyOCRResult(parsedFallback);
+            } else {
+              wx.showToast({ title: '未能识别文字，请手动输入', icon: 'none', duration: 2000 });
+            }
+          }
+        } else {
+          wx.showToast({ title: '未能识别文字，请手动输入', icon: 'none', duration: 2000 });
+        }
       } else {
         wx.showToast({ title: '未能识别文字，请手动输入', icon: 'none', duration: 2000 });
       }
